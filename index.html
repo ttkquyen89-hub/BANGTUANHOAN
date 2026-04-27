@@ -297,7 +297,8 @@
             // 1. Render các ô nguyên tố
             elementsData.forEach(el => {
                 const btn = document.createElement('button');
-                btn.className = `relative flex flex-col items-center justify-center h-12 md:h-16 rounded-lg md:rounded-xl cursor-pointer transition-all duration-150 transform hover:scale-110 md:hover:shadow-2xl hover:z-10 border border-b-[3px] md:border-2 md:border-b-[5px] active:border-b-[1px] active:translate-y-[2px] md:active:translate-y-[3px] ${getElementColor(el.cat)}`;
+                // Thay đổi quan trọng: Đổi hover thành md:hover để tắt hover trên điện thoại (sửa lỗi click)
+                btn.className = `relative flex flex-col items-center justify-center h-12 md:h-16 rounded-lg md:rounded-xl cursor-pointer transition-all duration-150 transform md:hover:scale-110 md:hover:shadow-2xl md:hover:z-10 border border-b-[3px] md:border-2 md:border-b-[5px] active:border-b-[1px] active:translate-y-[2px] md:active:translate-y-[3px] ${getElementColor(el.cat)}`;
                 btn.style.gridColumn = el.col;
                 btn.style.gridRow = el.row;
                 
@@ -307,7 +308,8 @@
                     <span class="text-[6.5px] md:text-[8.5px] truncate w-full px-[2px] md:px-0.5 text-center font-bold opacity-80">${el.name}</span>
                 `;
                 
-                btn.onclick = () => openModal(el);
+                // Gắn sự kiện click an toàn
+                btn.addEventListener('click', () => openModal(el));
                 gridContainer.appendChild(btn);
             });
 
